@@ -1,0 +1,94 @@
+{
+  "info": {
+    "_postman_id": "e49f94a6-ecf9-48f3-b3c6-8f794b909f23",
+    "name": "Delivery System API",
+    "description": "Exemplos para os endpoints encontrados nos controllers do projeto. Ajuste a variável baseUrl se a aplicação usar outra porta.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "pizzaId", "value": "1" },
+    { "key": "drinkId", "value": "1" },
+    { "key": "orderId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Pizzas",
+      "item": [
+        { "name": "Listar pizzas", "request": { "method": "GET", "url": "{{baseUrl}}/pizzas" } },
+        { "name": "Buscar pizza por ID", "request": { "method": "GET", "url": "{{baseUrl}}/pizzas/{{pizzaId}}" } },
+        {
+          "name": "Criar pizza",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"flavor\": \"MOZZARELLA\",\n  \"crust\": \"CHEDDAR\",\n  \"size\": \"LARGE\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/pizzas"
+          }
+        },
+        {
+          "name": "Atualizar pizza",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"flavor\": \"CALABRESA\",\n  \"crust\": \"NONE\",\n  \"size\": \"MEDIUM\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/pizzas/{{pizzaId}}"
+          }
+        },
+        { "name": "Excluir pizza", "request": { "method": "DELETE", "url": "{{baseUrl}}/pizzas/{{pizzaId}}" } }
+      ]
+    },
+    {
+      "name": "Bebidas",
+      "item": [
+        { "name": "Listar bebidas", "request": { "method": "GET", "url": "{{baseUrl}}/drinks" } },
+        { "name": "Buscar bebida por ID", "request": { "method": "GET", "url": "{{baseUrl}}/drinks/{{drinkId}}" } },
+        {
+          "name": "Criar bebida",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"size\": \"BOTTLE_2L\",\n  \"type\": \"ZERO\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/drinks"
+          }
+        },
+        {
+          "name": "Atualizar bebida",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"size\": \"CAN\",\n  \"type\": \"NORMAL\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/drinks/{{drinkId}}"
+          }
+        },
+        { "name": "Excluir bebida", "request": { "method": "DELETE", "url": "{{baseUrl}}/drinks/{{drinkId}}" } }
+      ]
+    },
+    {
+      "name": "Pedidos",
+      "item": [
+        { "name": "Listar pedidos", "request": { "method": "GET", "url": "{{baseUrl}}/orders" } },
+        { "name": "Buscar pedido por ID", "request": { "method": "GET", "url": "{{baseUrl}}/orders/{{orderId}}" } },
+        {
+          "name": "Criar pedido",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Ana Silva\",\n  \"cep\": \"01001000\",\n  \"pizzasIds\": [1],\n  \"drinksIds\": [1]\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/orders"
+          }
+        },
+        {
+          "name": "Atualizar pedido",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Ana Silva\",\n  \"cep\": \"20040002\",\n  \"pizzasIds\": [1],\n  \"drinksIds\": [1]\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/orders/{{orderId}}"
+          }
+        },
+        { "name": "Excluir pedido", "request": { "method": "DELETE", "url": "{{baseUrl}}/orders/{{orderId}}" } }
+      ]
+    }
+  ]
+}
